@@ -12,7 +12,12 @@ LINE = (
 
 
 def check(line: str) -> None:
-    """Enforce the gate: one non-empty line, 1-200 chars, one sentence."""
+    """Enforce the gate: one non-empty line, 1-200 chars, one sentence.
+
+    Revised after a local run: the read-back in main() re-checks the
+    written text, so a truncated or re-wrapped write fails loudly
+    instead of quietly handing the judge a different line.
+    """
     if not line.strip():
         raise ValueError("line must not be empty")
     if "\n" in line or "\r" in line:
